@@ -7,8 +7,9 @@
 }
 .work-card .art { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .work-card .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.work-card .art-proapps, .work-card .art-light { background: linear-gradient(180deg, #fff 51.2%, #a3a3a3 82.6%); }
-.work-card .art-proapps img { position: absolute; left: calc(50% - 505px); top: 135px; width: 997px; max-width: none; height: 562px; object-fit: cover; }
+.work-card .art-light { background: linear-gradient(180deg, #fff 51.2%, #a3a3a3 82.6%); }
+.work-card .art-proapps { background: linear-gradient(120deg, #4a0908, #f57719); }
+.work-card .art-proapps img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
 .work-card .scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 20%, rgba(8,8,8,.25) 40%, rgba(8,8,8,.82) 60%, rgba(8,8,8,.95) 80%, rgba(8,8,8,.98) 100%), rgba(0,0,0,.18); }
 .work-card:hover .art img { transform: scale(1.04); }
@@ -31,8 +32,13 @@
 .proj-card:hover { border-color: rgba(255,255,255,.28); transform: translateY(-4px); }
 .proj-card:hover .cover img { transform: scale(1.04); }
 .proj-card .body { display: flex; flex-direction: column; gap: 14px; padding: 0 14px; }
-.proj-card .meta { display: flex; justify-content: space-between; align-items: center; }
-.proj-card .tags-row { display: flex; gap: 4px; }
+.proj-card .meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags-row > span { white-space: nowrap; }
+.wc-body .pill-dark { background: rgba(15,15,15,.76); }
+@media (max-width: 480px) {
+  .wc-body .pill-dark { padding: 6px 10px; gap: 5px; font-size: 13px; }
+}
 .tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 13px; line-height: 16px; font-weight: 500; }
 .tag i { font-size: 14px; color: var(--highlight); }
 .proj-card .stats { display: flex; gap: 12px; font-size: 13px; color: var(--muted-foreground); }

@@ -30,23 +30,23 @@
         </div>
       </div>`).join("");
 
-  // Selected work: 4 featured projects
+  // Selected work
   const featured = ["proapps", "spotlight", "geoproperty", "dli"];
   const P = Object.fromEntries(window.PROJECTS.map((p) => [p.slug, p]));
   document.getElementById("work-grid").innerHTML = featured.map((slug, i) => {
     const p = P[slug], c = p.card;
     const art = slug === "proapps"
-      ? `<div class="art art-proapps"><img src="assets/covers/card-proapps.jpg" alt="" /></div>`
-      : `<div class="art art-light"><img src="assets/covers/${slug}.jpg" alt="" /></div>`;
+      ? `<div class="art art-proapps"><img src="assets/covers/${p.cover}" alt="" /></div>`
+      : `<div class="art art-light"><img src="assets/covers/${p.cover || slug + '.jpg'}" alt="" /></div>`;
     return `
-      <a class="work-card reveal" href="project.html?p=${slug}">
+      <a class="work-card reveal" id="work-${slug}" href="project.html?p=${slug}">
         ${art}<div class="scrim"></div>
         <div class="wc-top">
-          <span class="pill-dark">0${i + 1} / 04 <span class="dot">·</span> ${p.year} <span class="dot">·</span> ${p.role}</span>
+          <span class="pill-dark">0${i + 1} / ${String(featured.length).padStart(2,"0")} <span class="dot">·</span> ${p.year} <span class="dot">·</span> ${p.role}</span>
           <span class="circle-btn"><i class="ph-duotone ph-arrow-up-right"></i></span>
         </div>
         <div class="wc-body">
-          <span class="pill-dark"><i class="ph-duotone ph-${c.icon}"></i>${c.chip}</span>
+          <span class="tags-row">${platformBadges(p.tags, "pill-dark")}</span>
           <h3>${c.title}</h3>
           <p>${c.desc}</p>
         </div>

@@ -1,3 +1,10 @@
+function platformBadges(tags, className) {
+  return tags.map((tag) => {
+    const icon = tag === "Web App" ? "browser" : "device-mobile";
+    return `<span class="${className}"><i class="ph-duotone ph-${icon}" aria-hidden="true"></i>${tag}</span>`;
+  }).join("");
+}
+
 /* Shared nav, footer, page transitions and scroll reveal */
 (function () {
   const LINKS = {
@@ -15,7 +22,7 @@
     nav.className = "nav-wrap container";
     nav.innerHTML = `
       <nav class="nav">
-        <div class="brand"><a class="logo" href="index.html"><i class="ph-duotone ph-asterisk"></i>raga.design</a></div>
+        <div class="brand"><a class="logo" href="index.html"><img class="brand-mark" src="assets/icons/raga-mark.png" alt="" width="32" height="32" />raga.design</a></div>
         <div class="nav-links">
           <a href="${sec("about")}">About</a><a href="${sec("experience")}">Experience</a>
           <a href="${onHome ? "#work" : "projects.html"}" class="${document.body.dataset.page === "projects" ? "active" : ""}">Work</a>
@@ -56,7 +63,7 @@
     footer.innerHTML = `
       <div class="footer-cols">
         <div class="footer-brand">
-          <a class="logo" href="index.html"><i class="ph-duotone ph-asterisk"></i>raga.design</a>
+          <a class="logo" href="index.html"><img class="brand-mark" src="assets/icons/raga-mark.png" alt="" width="32" height="32" />raga.design</a>
           <p class="t-body-lg muted">Product designer crafting thoughtful digital experiences — from first research to shipped product.</p>
         </div>
         <div class="footer-col"><p class="overline">Navigate</p>
@@ -73,7 +80,27 @@
           <a href="#" data-cv><i class="ph-duotone ph-download-simple"></i>Download CV</a>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true"><span>RAGA MURTADHA</span></div>`;
+      <div class="wordmark" aria-hidden="true">
+        <svg viewBox="0 0 1000 110" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="footer-name-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fffff7" stop-opacity=".95" />
+            <stop offset="40%" stop-color="#fffff7" stop-opacity=".5" />
+            <stop offset="72%" stop-color="#fffff7" stop-opacity=".06" />
+            <stop offset="100%" stop-color="#fffff7" stop-opacity="0" />
+          </linearGradient></defs>
+          <text x="0" y="100" fill="url(#footer-name-fade)">RAGA MURTADHA</text>
+        </svg>
+      </div>`;
+
+    const fitWordmark = () => {
+      const svg = footer.querySelector(".wordmark svg");
+      const bounds = svg.querySelector("text").getBBox();
+      if (bounds.width && bounds.height) {
+        svg.setAttribute("viewBox", `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`);
+      }
+    };
+    fitWordmark();
+    document.fonts.ready.then(fitWordmark);
   }
 
   // Download CV: ask which language first, then download that PDF.

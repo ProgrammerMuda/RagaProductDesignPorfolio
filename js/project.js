@@ -28,7 +28,7 @@
         <p class="cs-sub">${p.sub}</p>
       </div>
       <div class="glass cs-meta reveal">${p.meta.map(([k, v]) => `<div><span class="overline">${k}</span><span>${v}</span></div>`).join("")}</div>
-      <div class="cs-cover reveal"><img src="assets/covers/${p.slug}.jpg" alt="${p.name} cover" /></div>
+      <div class="cs-cover reveal"><img src="assets/covers/${p.cover || p.slug + '.jpg'}" alt="${p.name} cover" /></div>
     </section>`);
 
   // Overview / issue
@@ -133,7 +133,7 @@
     <div class="glass more-card reveal"><div><span class="overline">${beh[0]}</span><h3 class="grad-text">${beh[1]}</h3></div>
       <a class="btn-pill-arrow" href="${window.LINKS.behance}" target="_blank" rel="noopener">${beh[2]}<span class="arrow"><i class="ph-duotone ph-arrow-right"></i></span></a></div>
     <a class="glass next-card reveal" href="project.html?p=${next.slug}">
-      <div class="next-img"><img src="assets/covers/${next.slug}.jpg" alt="" /></div>
+      <div class="next-img"><img src="assets/covers/${next.cover || next.slug + '.jpg'}" alt="" /></div>
       <div class="next-body"><div><span class="overline">Next project</span><h4>${next.name} — ${next.subtitle}</h4></div><span class="circle-btn"><i class="ph-duotone ph-arrow-up-right"></i></span></div>
     </a>
   </section>`);

@@ -3,8 +3,8 @@
    web:   [label, image, url, offsetY?, imageHeight?]  (offset for long scroll shots) */
 window.PROJECTS = [
 {
-  slug: "proapps", tags: ["Mobile App","Website"], subtitle: "Property Management Application", stats: [90,1], name: "PROAPPS", year: "2025", role: "Product Designer",
-  card: { chip: "Dashboard · Mobile App", icon: "buildings", title: "Smart building management for property", desc: "Building management system for multi-role users — tenants, facilities and operations in one place." },
+  slug: "proapps", cover: "proapps-orange.png", tags: ["Web App","Mobile App"], subtitle: "Property Management Application", stats: [90,1], name: "PROAPPS", year: "2025", role: "Product Designer",
+  card: { title: "Smart building management for property", desc: "Building management system for multi-role users — tenants, facilities and operations in one place." },
   chip: "Case study · Mobile App",
   sub: "Property Management Application — a redesign that brings rentals, billing, tickets and inspections into one mobile app.",
   meta: [["Project","Proapps Property App"],["Role","Product Designer"],["Service","Redesign Product"],["Device","Mobile Phone"],["Year","2025"]],
@@ -52,8 +52,8 @@ window.PROJECTS = [
   behance: ["40+ more design","See every screen on Behance","View full case on Behance"]
 },
 {
-  slug: "geoproperty", tags: ["Website"], subtitle: "Final Project 2026", stats: [28,4], name: "GeoProperty", year: "2026", role: "UI/UX Designer",
-  card: { chip: "Web App · AI · GIS", icon: "globe-hemisphere-east", title: "AI-powered property marketing on the map", desc: "Blending GIS, panoramic views and AI search so buyers can explore listings spatially." },
+  slug: "geoproperty", cover: "geoproperty-orange.svg", tags: ["Web App"], subtitle: "Final Project 2026", stats: [28,4], name: "GeoProperty", year: "2026", role: "UI/UX Designer",
+  card: { title: "AI-powered property marketing on the map", desc: "Blending GIS, panoramic views and AI search so buyers can explore listings spatially." },
   chip: "Case study · Website",
   sub: "A property website for buying or renting — search with filters or with AI, read every listing on the map, and walk through homes in 360°.",
   meta: [["Project","GeoProperty Website"],["Role","UI/UX Designer"],["Type","Final project"],["Platform","Website"],["Year","2026"]],
@@ -85,8 +85,8 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "dli", tags: ["Mobile App","Website"], subtitle: "Booking Ticket", stats: [21,0], name: "DLI OTA", year: "2024", role: "UI/UX Designer",
-  card: { chip: "Web App · Travel", icon: "airplane-tilt", title: "One booking flow for flights, hotels and trains", desc: "An online travel agency experience that keeps three booking types in a single, consistent flow." },
+  slug: "dli", cover: "dli-orange.svg", tags: ["Web App","Mobile App"], subtitle: "Booking Ticket", stats: [21,0], name: "DLI OTA", year: "2024", role: "UI/UX Designer",
+  card: { title: "One booking flow for flights, hotels and trains", desc: "An online travel agency experience that keeps three booking types in a single, consistent flow." },
   chip: "Case study · Mobile app & website",
   sub: "An online travel assistant for companies and travellers — book flights, hotels and trains in one app, pay through a virtual account, and keep every e-ticket in one place.",
   meta: [["Project","DLI Online Travel Assistance"],["Role","UI/UX Designer"],["Type","Travel booking"],["Platform","Mobile app · Website"],["Year","2024"]],
@@ -114,7 +114,9 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "kjm-mobile", tags: ["Mobile App"], subtitle: "Security Management App", stats: null, name: "KJM Mobile", year: "2025", role: "UI/UX Designer",
+  slug: "kjm-mobile", cover: "kjm-mobile-orange.jpg",
+  card: { title: "KJM Mobile", desc: "Shift attendance and incident reporting for security teams." },
+  tags: ["Mobile App"], subtitle: "Security Management App", stats: null, name: "KJM Mobile", year: "2025", role: "UI/UX Designer",
   chip: "Case study · Mobile app",
   sub: "A security workforce app for Kresna Jagannatha Mandiri — guards clock in with a selfie, request leave and overtime, and report incidents, while supervisors approve requests and score KPIs in the same app.",
   meta: [["Project","KJM Security Mobile"],["Role","UI/UX Designer"],["Type","Security management"],["Platform","Mobile app"],["Year","2025"]],
@@ -142,7 +144,7 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "kjm-dashboard", tags: ["Website"], subtitle: "Security Operations Dashboard", stats: null, name: "KJM Dashboard", year: "2026", role: "UI/UX Designer",
+  slug: "kjm-dashboard", cover: "kjm-dashboard-orange.png", tags: ["Web App"], subtitle: "Security Operations Dashboard", stats: null, name: "KJM Dashboard", year: "2026", role: "UI/UX Designer",
   chip: "Case study · Web dashboard",
   sub: "A web dashboard for the KJM Security back office — operations managers, HR, head office and system admins monitor every site, manage personnel and schedules, approve leave and review reports in one place.",
   meta: [["Project","KJM Security Dashboard"],["Role","UI/UX Designer"],["Type","Security management"],["Platform","Web dashboard"],["Year","2026"]],
@@ -170,8 +172,8 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "spotlight", tags: ["Mobile App"], subtitle: "BRI Bandung", stats: [58,3], name: "SPOTLIGHT", year: "2023", role: "Product Designer",
-  card: { chip: "Mobile App · GIS", icon: "map-pin", title: "A GIS survey app for BRI field teams", desc: "Capturing location, photos and survey data for micro & small enterprise marketing in West Java." },
+  slug: "spotlight", cover: "spotlight-orange.png", tags: ["Mobile App"], subtitle: "BRI Bandung", stats: [58,3], name: "SPOTLIGHT", year: "2023", role: "Product Designer",
+  card: { title: "A GIS survey app for BRI field teams", desc: "Capturing location, photos and survey data for micro & small enterprise marketing in West Java." },
   chip: "Case study · Mobile app & web dashboard",
   sub: "A field survey app for BRI relationship managers to map micro and small business prospects — with a web dashboard where branch and regional offices review, approve and filter every point on the map.",
   meta: [["Project","Spotlight — BRI Bandung"],["Role","UI/UX Designer"],["Type","Banking · Field survey"],["Platform","Mobile app & web"],["Year","2023"]],
@@ -200,7 +202,7 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "platformation", tags: ["Website"], subtitle: "Sports Analytics Platform", stats: null, name: "Platformation", year: "2025", role: "UI/UX Designer",
+  slug: "platformation", cover: "platformation-orange.png", tags: ["Web App"], subtitle: "Sports Analytics Platform", stats: null, name: "Platformation", year: "2025", role: "UI/UX Designer",
   chip: "Case study · Web platform",
   sub: "A sports analytics platform for Revolve AI — it reads match video, audio and social media posts, finds every sponsor logo and player, and turns that exposure into a value each brand can see.",
   meta: [["Project","Platformation — Revolve AI"],["Role","UI/UX Designer"],["Type","Sports analytics"],["Platform","Web platform"],["Year","2025"]],
@@ -229,7 +231,7 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "plotial", tags: ["Mobile App"], subtitle: "Field Survey Platform", stats: null, name: "Plotial Survey", year: "2024", role: "UI/UX Designer",
+  slug: "plotial", cover: "plotial-orange.png", tags: ["Mobile App"], subtitle: "Field Survey Platform", stats: null, name: "Plotial Survey", year: "2024", role: "UI/UX Designer",
   chip: "Case study · Mobile app & web",
   sub: "A configurable field survey platform — teams build their survey on the web, surveyors fill it in the field with a photo and location, and managers watch every point land on a map.",
   meta: [["Project","Plotial Survey"],["Role","UI/UX Designer"],["Type","Field survey"],["Platform","Mobile app & web"],["Year","2024"]],
@@ -259,7 +261,7 @@ window.PROJECTS = [
     ] }
 },
 {
-  slug: "bumi-bersih", tags: ["Mobile App"], subtitle: "Community Environment App", stats: null, name: "Bumi Bersih", year: "2023", role: "UI/UX Designer",
+  slug: "bumi-bersih", cover: "bumi-bersih-v3.png", tags: ["Mobile App"], subtitle: "Community Environment App", stats: null, name: "Bumi Bersih", year: "2023", role: "UI/UX Designer",
   chip: "Case study · Mobile app",
   sub: "A community app that turns cleaning up into missions — collect waste, join clean-ups with local communities, earn points and trade them for goods, vouchers and phone credit.",
   meta: [["Project","Bumi Bersih"],["Role","UI/UX Designer"],["Type","Environment & community"],["Platform","Mobile app"],["Year","2023"]],
