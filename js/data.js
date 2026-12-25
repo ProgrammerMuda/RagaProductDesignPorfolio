@@ -31,6 +31,34 @@ window.PROJECTS = [
     ] }
 },
 {
+  slug: "masjob", cover: "masjob-orange.png", tags: ["Web App"], subtitle: "Job Portal Website", stats: null, name: "MasJob", year: "2025", role: "UI/UX Designer",
+  chip: "Case study · Design test",
+  sub: "A job portal design test — job seekers search openings by title and location, compare offers and read about a company before they apply, while recruiters reach the candidates who fit.",
+  meta: [["Project","MasJob"],["Role","UI/UX Designer"],["Type","Design test · Job portal"],["Platform","Website · Desktop"],["Year","2025"]],
+  overview: ["Finding the right job, with the whole picture", "MasJob is a job portal I designed as a design test. It starts from two people: a job seeker who keeps finding openings that don't match their skills and knows little about a company before applying, and a recruiter who receives too many applications from unsuitable candidates. The design answers both with a search by job title and location, job categories, filters for experience, job type, date posted and work mode, and a detail view that puts the job overview, requirements, salary and benefits and the company profile side by side with the list."],
+  personas: { title: "Two sides of every hire", sub: "The job seeker wants openings that match their skills and clear information about the company; the recruiter wants to find suitable candidates faster.",
+    images: [["Job seeker · Android developer","masjob-persona-seeker"],["Recruiter · HR recruitment manager","masjob-persona-recruiter"]] },
+  process: { title: "From persona to hi-fi", sub: "Each step lives as its own page in the Figma file: the personas first, then a lo-fi wireframe for every page, then the hi-fi design.",
+    steps: [["User persona","Define who the portal serves: a job seeker and a recruiter, with their pain points and wants."],["Lo-fi wireframe","Lay out the main page, job detail and company detail in grey boxes before any visual style."],["Hi-fi design","Apply colour, type and real content to the three pages."]],
+    images: [["Lo-fi wireframe","masjob-lofi-main"],["Hi-fi design","masjob-main"]] },
+  ia: { title: "Three pages, one path to apply", sub: "The main page helps people start a search. The job page narrows it down, and the company page answers what a candidate wants to know before applying.",
+    areas: [
+      ["magnifying-glass","Search",["Job title or keyword","Location","Popular job categories"]],
+      ["briefcase","Job offers",["Exclusive offers by category","Easy Apply","Work mode · Location"]],
+      ["funnel","Filters",["Experience · Job type","Date posted · Work mode","Sort by relevance"]],
+      ["file-text","Job detail",["Job overview","Requirements","Salary & benefits","Company overview"]],
+      ["buildings","Company",["About · Contact","Jobs · Culture","Size · Sector · Founded"]],
+      ["star","Trust",["Reviews from people who found jobs","Companies looking for candidates"]]
+    ] },
+  vi: { font: "Plus Jakarta Sans", colors: [["Orange","#F15200"],["Amber","#F8A401"],["Navy","#133240"],["Ink","#141514"],["Gray","#868E96"],["Mint","#E6FCF1"]] },
+  full: { title: "The whole main page", sub: "Scroll inside the frame to see the full main page, from the search hero to the footer.", url: "masjob.id", desktop: "masjob-main" },
+  ks: { title: "Job detail & company", sub: "The two pages behind a search result. Scroll inside a frame to see the whole page.", url: "masjob.id",
+    flows: [
+      ["Job seeker","Job detail","Search results stay in a list on the left with filters for experience, job type, date posted and work mode. The selected job opens on the right with its overview, requirements, salary and benefits, and the company overview.","pair",[["Job detail","masjob-detail"]]],
+      ["Job seeker","About company","The company page shows the profile — size, type, sector, founded, industry and revenue — with contact details, social links and the company's other open jobs.","pair",[["About company","masjob-company"]]]
+    ] }
+},
+{
   slug: "proapps", cover: "proapps-orange.png", tags: ["Web App","Mobile App"], subtitle: "Property Management Application", stats: [90,1], name: "PROAPPS", year: "2025", role: "Product Designer",
   card: { title: "Smart building management for property", desc: "Building management system for multi-role users — tenants, facilities and operations in one place." },
   chip: "Case study · Mobile App",

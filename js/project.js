@@ -75,6 +75,14 @@
     </section>`);
   }
 
+  // User personas (MasJob)
+  if (p.personas) {
+    const pe = p.personas;
+    out.push(`<section class="cs-section">${head("users", "User persona", pe.title, pe.sub)}
+      <div class="personas">${pe.images.map(([l, h]) => `<figure class="glass persona reveal"><img src="${img(h)}" alt="${l}" loading="lazy" /><figcaption>${l}</figcaption></figure>`).join("")}</div>
+    </section>`);
+  }
+
   // Information architecture
   if (p.ia) {
     out.push(`<section class="cs-section">${head("path", "Information architecture", p.ia.title, p.ia.sub)}
@@ -83,7 +91,7 @@
     </section>`);
   }
 
-  // Design process (GeoProperty)
+  // Design process
   if (p.process) {
     const pr = p.process;
     out.push(`<section class="cs-section">${head("flow-arrow", "Process", pr.title, pr.sub)}
@@ -108,17 +116,17 @@
     <div class="scroll-shot" tabindex="0" aria-label="${alt}, scrollable"><img src="${img(h)}" alt="${alt}" loading="lazy" /></div></div>`;
   const scrollPhone = (h, alt) => `<div class="scroll-phone"><div class="scroll-shot" tabindex="0" aria-label="${alt}, scrollable"><img src="${img(h)}" alt="${alt}" loading="lazy" /></div></div>`;
 
-  // Full website (Lumive)
+  // Full website
   if (p.full) {
     const f = p.full;
     out.push(`<section class="cs-section">${head("browsers", "Full website", f.title, f.sub)}
       <div class="glass full-site reveal">
-        <div class="seg" role="group" aria-label="Device">
+        ${f.mobile ? `<div class="seg" role="group" aria-label="Device">
           <button type="button" aria-pressed="true" data-dev="desktop"><i class="ph-duotone ph-desktop"></i>Desktop</button>
           <button type="button" aria-pressed="false" data-dev="mobile"><i class="ph-duotone ph-device-mobile"></i>Mobile</button>
-        </div>
+        </div>` : ""}
         <div class="full-view" data-view="desktop">${scrollBrowser(f.desktop, f.url, `${p.name} landing page, desktop`)}</div>
-        <div class="full-view" data-view="mobile" hidden>${scrollPhone(f.mobile, `${p.name} landing page, mobile`)}</div>
+        ${f.mobile ? `<div class="full-view" data-view="mobile" hidden>${scrollPhone(f.mobile, `${p.name} landing page, mobile`)}</div>` : ""}
         <p class="full-hint muted"><i class="ph-duotone ph-mouse-scroll"></i>Scroll inside the frame</p>
       </div></section>`);
   }
@@ -129,8 +137,8 @@
   out.push(`<section class="cs-section">${head("device-mobile", "Key screens", ks.title, ks.sub)}
     <div class="flows">${ks.flows.map(([role, title, desc, kind, screens], i) => {
       const body = kind === "pair"
-        ? screens.map(([l, d, m]) => `<figure class="pair-desk">${scrollBrowser(d, ks.url || p.name, `${l}, desktop`)}<figcaption>Desktop</figcaption></figure>
-            <figure class="pair-phone">${scrollPhone(m, `${l}, mobile`)}<figcaption>Mobile</figcaption></figure>`).join("")
+        ? screens.map(([l, d, m]) => `<figure class="pair-desk">${scrollBrowser(d, ks.url || p.name, `${l}, desktop`)}<figcaption>${m ? "Desktop" : l}</figcaption></figure>${m ? `
+            <figure class="pair-phone">${scrollPhone(m, `${l}, mobile`)}<figcaption>Mobile</figcaption></figure>` : ""}`).join("")
         : kind === "phone"
         ? screens.map(([l, h]) => `<figure class="phone"><img src="${img(h)}" alt="${l}" loading="lazy" /><figcaption>${l}</figcaption></figure>`).join("")
         : screens.map(([l, h, url, y, ih, h2]) => {
@@ -165,7 +173,7 @@
 
   // Desktop / Mobile switch for the full website
   document.querySelectorAll(".full-site").forEach((box) => {
-    box.querySelector(".seg").addEventListener("click", (e) => {
+    box.querySelector(".seg")?.addEventListener("click", (e) => {
       const b = e.target.closest("[data-dev]"); if (!b) return;
       box.querySelectorAll("[data-dev]").forEach((x) => x.setAttribute("aria-pressed", x === b));
       box.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== b.dataset.dev));
