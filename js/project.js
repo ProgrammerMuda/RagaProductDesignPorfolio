@@ -103,12 +103,35 @@
     ${vi.logo ? `<div class="glass vi-logo reveal"><div class="vi-logo-text"><div><span class="overline">Logotype</span><h4>${vi.logo[0]}</h4></div><p class="muted">${vi.logo[1]}</p></div><img src="${img(vi.logo[2])}" alt="Logotype" loading="lazy" /></div>` : ""}
   </section>`);
 
+  // Full-page scroll frames: a browser (desktop) or a phone (mobile) that scrolls the whole page inside
+  const scrollBrowser = (h, url, alt) => `<div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${url}</span></div>
+    <div class="scroll-shot" tabindex="0" aria-label="${alt}, scrollable"><img src="${img(h)}" alt="${alt}" loading="lazy" /></div></div>`;
+  const scrollPhone = (h, alt) => `<div class="scroll-phone"><div class="scroll-shot" tabindex="0" aria-label="${alt}, scrollable"><img src="${img(h)}" alt="${alt}" loading="lazy" /></div></div>`;
+
+  // Full website (Lumive)
+  if (p.full) {
+    const f = p.full;
+    out.push(`<section class="cs-section">${head("browsers", "Full website", f.title, f.sub)}
+      <div class="glass full-site reveal">
+        <div class="seg" role="group" aria-label="Device">
+          <button type="button" aria-pressed="true" data-dev="desktop"><i class="ph-duotone ph-desktop"></i>Desktop</button>
+          <button type="button" aria-pressed="false" data-dev="mobile"><i class="ph-duotone ph-device-mobile"></i>Mobile</button>
+        </div>
+        <div class="full-view" data-view="desktop">${scrollBrowser(f.desktop, f.url, `${p.name} landing page, desktop`)}</div>
+        <div class="full-view" data-view="mobile" hidden>${scrollPhone(f.mobile, `${p.name} landing page, mobile`)}</div>
+        <p class="full-hint muted"><i class="ph-duotone ph-mouse-scroll"></i>Scroll inside the frame</p>
+      </div></section>`);
+  }
+
   // Key screens
   const ks = p.ks, total = ks.flows.length;
   const shot = ks.shot || [637, 453];
   out.push(`<section class="cs-section">${head("device-mobile", "Key screens", ks.title, ks.sub)}
     <div class="flows">${ks.flows.map(([role, title, desc, kind, screens], i) => {
-      const body = kind === "phone"
+      const body = kind === "pair"
+        ? screens.map(([l, d, m]) => `<figure class="pair-desk">${scrollBrowser(d, ks.url || p.name, `${l}, desktop`)}<figcaption>Desktop</figcaption></figure>
+            <figure class="pair-phone">${scrollPhone(m, `${l}, mobile`)}<figcaption>Mobile</figcaption></figure>`).join("")
+        : kind === "phone"
         ? screens.map(([l, h]) => `<figure class="phone"><img src="${img(h)}" alt="${l}" loading="lazy" /><figcaption>${l}</figcaption></figure>`).join("")
         : screens.map(([l, h, url, y, ih, h2]) => {
             const u = url || ks.url || p.name;
@@ -139,6 +162,15 @@
   </section>`);
 
   document.getElementById("case").innerHTML = out.join("");
+
+  // Desktop / Mobile switch for the full website
+  document.querySelectorAll(".full-site").forEach((box) => {
+    box.querySelector(".seg").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dev]"); if (!b) return;
+      box.querySelectorAll("[data-dev]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      box.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== b.dataset.dev));
+    });
+  });
 
   // Phone screens in one flow share one frame height: an image whose ratio differs
   // from the most common one in its flow is cropped (cover) to that ratio.

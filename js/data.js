@@ -3,6 +3,34 @@
    web:   [label, image, url, offsetY?, imageHeight?]  (offset for long scroll shots) */
 window.PROJECTS = [
 {
+  slug: "lumive", cover: "lumive-orange.png", tags: ["Web App"], subtitle: "Supplement E-commerce Website", stats: null, name: "Lumive", year: "2026", role: "UI/UX Designer",
+  chip: "Case study · E-commerce website",
+  sub: "An online store for Lumive, a supplement brand inspired by nature — every capsule shows what is inside, how much of each ingredient it holds and when to take it, from the first visit to the finished order.",
+  meta: [["Project","Lumive Website"],["Role","UI/UX Designer"],["Type","Supplement e-commerce"],["Platform","Website · Desktop & mobile"],["Year","2026"]],
+  overview: ["Supplements you can read before you buy", "Lumive sells daily supplements in clear jars of 15 capsules — enough for 15 days. The website is built around one idea: people should see what they take. The landing page shows the capsules through the glass, lists the dose of every ingredient down to the microgram, and sorts ten blends by the time of day they are taken: morning, midday or night. From there, the flow stays short — sign in with Google or an email code, add a blend to the cart, choose delivery and pay with QRIS or a virtual account."],
+  ia: { title: "Six pages, one short path to checkout", sub: "The landing page carries the whole story of the brand. Every other page has one job: pick a blend, check the cart, pay and follow the order.",
+    areas: [
+      ["house","Landing page",["Hero · Why Lumive","From garden to capsule","Products · Ingredients","Reviews · Reading · FAQ"]],
+      ["pill","Product detail",["Photo gallery","Price · Quantity","Ingredients per capsule","Other blends"]],
+      ["shopping-cart","Cart",["Items & quantity","Empty state","Go to checkout"]],
+      ["credit-card","Checkout",["Delivery address","Regular · Express","QRIS · Virtual account","Promo code"]],
+      ["receipt","Payment & order",["QRIS code","Payment deadline","Order received","Order number & arrival"]],
+      ["user","Sign in & account",["Google or email code","Account created on first sign-in","Orders · Address","Sign out"]]
+    ] },
+  vi: { font: "DM Sans", colors: [["Forest","#1C3325"],["Moss","#56675B"],["Mist","#F6F8F4"],["Greens","#9ECC4D"],["Omega","#FAB833"],["Berry","#CC9EE5"]] },
+  full: { title: "The whole landing page", sub: "Scroll inside the frame to see the full page, from the hero to the footer. Switch to mobile to see how every section stacks on a phone.", url: "lumive.id", desktop: "lumive-landing-d", mobile: "lumive-landing-m" },
+  ks: { title: "Every other page", sub: "Seven pages from product to finished order, each designed for desktop and mobile. Scroll inside a frame to see the whole page.", url: "lumive.id",
+    flows: [
+      ["Shop","Product detail","Each blend gets its own page: the jar, the price, how many days it lasts and when to take it, then every ingredient with its dose and what it helps with. Other blends sit below for comparison.","pair",[["Product detail","lumive-detail-d","lumive-detail-m"]]],
+      ["Shop","Cart","The cart lists the chosen blends and their quantity. When it is still empty, it says so plainly and points back to the products.","pair",[["Empty cart","lumive-keranjang-d","lumive-keranjang-m"]]],
+      ["Checkout","Checkout","One page holds the address, the delivery option — regular in 2–4 days or express by tomorrow — and the payment method. The order summary stays beside it, with room for a promo code.","pair",[["Checkout","lumive-pembayaran-d","lumive-pembayaran-m"]]],
+      ["Checkout","Finish payment","QRIS payments show the code, the total and the deadline to pay. Buyers confirm once they have paid, or go back to choose another method.","pair",[["Pay with QRIS","lumive-selesaikan-d","lumive-selesaikan-m"]]],
+      ["Checkout","Order received","The confirmation shows the order number, the amount paid, where it is going and when it should arrive, and says the tracking number will follow by email.","pair",[["Order received","lumive-diterima-d","lumive-diterima-m"]]],
+      ["Account","Sign in","There is no password to create. Buyers continue with Google or get a code by email, and the account is made automatically on the first sign-in.","pair",[["Sign in","lumive-masuk-d","lumive-masuk-m"]]],
+      ["Account","Account","The account page greets the buyer by name and keeps two things close: their orders and their delivery address.","pair",[["Account","lumive-akun-d","lumive-akun-m"]]]
+    ] }
+},
+{
   slug: "proapps", cover: "proapps-orange.png", tags: ["Web App","Mobile App"], subtitle: "Property Management Application", stats: [90,1], name: "PROAPPS", year: "2025", role: "Product Designer",
   card: { title: "Smart building management for property", desc: "Building management system for multi-role users — tenants, facilities and operations in one place." },
   chip: "Case study · Mobile App",

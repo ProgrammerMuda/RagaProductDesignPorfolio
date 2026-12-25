@@ -158,3 +158,32 @@ figcaption { font-size: 14px; line-height: 20px; color: var(--muted-foreground);
 .next-body h4 { font-size: 22px; font-weight: 500; margin-top: 4px; }
 .next-card:hover .next-img img { transform: scale(1.04); }
 .next-card:hover .circle-btn { background: var(--accent); transform: rotate(45deg); }
+
+/* Full-page scroll frames (Lumive) */
+.scroll-shot { overflow-y: auto; overscroll-behavior: contain; background: #fff; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.25) transparent; }
+.scroll-shot img { width: 100%; height: auto; display: block; }
+.scroll-shot:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.browser .scroll-shot { height: 640px; }
+.scroll-phone { width: 100%; border-radius: 36px; padding: 6px; background: rgba(255,255,255,.14); box-shadow: 0 24px 48px rgba(0,0,0,.45); }
+.scroll-phone .scroll-shot { border-radius: 30px; aspect-ratio: 390 / 844; scrollbar-width: none; }
+.scroll-phone .scroll-shot::-webkit-scrollbar { display: none; }
+
+.full-site { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 36px 32px; }
+.full-view { width: 100%; display: flex; justify-content: center; }
+.full-view[hidden] { display: none; }
+.full-view .browser { width: 100%; }
+.full-view .browser .scroll-shot { height: min(78vh, 760px); }
+.full-view .scroll-phone { width: 360px; }
+.full-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.full-hint i { font-size: 18px; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.seg button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s; }
+.seg button i { font-size: 18px; }
+.seg button[aria-pressed="true"] { background: rgba(255,255,255,.12); color: var(--foreground); }
+@media (hover: hover) { .seg button[aria-pressed="false"]:hover { color: var(--foreground); } }
+
+.flow-screens.k-pair { gap: 32px; align-items: flex-start; }
+.pair-desk { flex: 1 1 0; min-width: 0; align-items: stretch; }
+.pair-desk figcaption { text-align: center; }
+.pair-desk .browser .scroll-shot { height: 560px; }
+.pair-phone { width: 280px; flex: none; }
