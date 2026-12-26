@@ -22,8 +22,8 @@ window.PROJECTS = [
     steps: [["Wireframe","Lay out the six app flows and the landing page in grey boxes."],["Style & design system","Set colours, type, spacing and components — ink blue for actions, highlighter yellow only for what participants said."],["Hi-fi design","Apply the system to every screen and state, including errors and uncertain AI output."],["Prototype","Wire the app flows and the landing page into a clickable prototype."]],
     images: [["Wireframe · Landing page","kutip-wire-landing"],["Hi-fi · Landing page","kutip-landing"]] },
   vi: { font: "Geist & Newsreader", colors: [["Ink blue 600","#2747D0"],["Ink blue 900","#1A2A6B"],["Ink","#111927"],["Muted","#4D5761"],["Highlight","#FEEE95"],["Uncertain","#FEC84B"]] },
-  full: { title: "The whole landing page", sub: "Scroll inside the frame to see the full landing page — from the hero and Ask AI to the three steps, user stories, pricing and FAQ.", url: "kutip.ai", desktop: "kutip-landing" },
-  ks: { title: "Inside the app", sub: "Nine flows from signing in to sharing a report, then three more pages from the landing site. Scroll inside a landing frame to see the whole page.", shot: [1440,900], url: "app.kutip.ai",
+  full: { title: "The whole landing page", sub: "Scroll inside the frame to see the full landing page — from the hero and Ask AI to the three steps, user stories, pricing and FAQ. Switch to Mobile for the 390px layout.", url: "kutip.ai", desktop: "kutip-landing", mobile: "kutip-landing-m" },
+  ks: { title: "Inside the app", sub: "Nine flows from signing in to sharing a report, then three more pages from the landing site on desktop and mobile. Scroll inside a landing frame to see the whole page.", shot: [1440,900], url: "app.kutip.ai",
     flows: [
       ["All users","Sign in","People sign in with an email code or Google. The right side shows what the product does with one real example: a quote, the minute it was said, and the finding it became.","web",[["Sign in","kutip-masuk","app.kutip.ai"],["Email code","kutip-otp","app.kutip.ai"]]],
       ["Researcher","Projects","The project list opens on the project in progress, with how many findings are checked and the next one to review. A new project starts with the question the research should answer.","web",[["Project list","kutip-proyek","app.kutip.ai"],["Create a project","kutip-buat-proyek","app.kutip.ai"]]],
@@ -34,9 +34,9 @@ window.PROJECTS = [
       ["Researcher","Ask AI","One question searches every interview. Answers show how many people said it and quote them with the minute; when the recordings cannot answer, Ask AI says the proof is not enough.","web",[["Answer with proof","kutip-tanya-ai","app.kutip.ai"],["Not enough proof","kutip-bukti-kurang","app.kutip.ai"]]],
       ["Researcher","Findings & reports","All findings from every project can be filtered by topic, project and status. Reports are listed as drafts or shared, with findings not yet in any report.","web",[["All findings","kutip-semua-temuan","app.kutip.ai"],["Reports","kutip-daftar-laporan","app.kutip.ai"]]],
       ["All users","Settings & help","Settings cover the name, email, anonymising participants and email updates. Help answers the most common questions in place.","web",[["Settings","kutip-pengaturan","app.kutip.ai"],["Help","kutip-bantuan","app.kutip.ai"]]],
-      ["Landing page","User story","A user story follows one researcher through nine interviews — from notes without proof to a report the team can hear.","pair",[["User story","kutip-cerita",null,"kutip.ai"]]],
-      ["Landing page","Recording privacy","The privacy page answers who can listen, whether recordings train the AI, how participants are anonymised and how files are deleted.","pair",[["Recording privacy","kutip-privasi",null,"kutip.ai"]]],
-      ["Landing page","Pricing","Plans are priced by recording hours, with the whole team invited at no extra cost per person.","pair",[["Pricing","kutip-harga",null,"kutip.ai"]]]
+      ["Landing page","User story","A user story follows one researcher through nine interviews — from notes without proof to a report the team can hear.","pair",[["User story","kutip-cerita","kutip-cerita-m","kutip.ai"]]],
+      ["Landing page","Recording privacy","The privacy page answers who can listen, whether recordings train the AI, how participants are anonymised and how files are deleted.","pair",[["Recording privacy","kutip-privasi","kutip-privasi-m","kutip.ai"]]],
+      ["Landing page","Pricing","Plans are priced by recording hours, with the whole team invited at no extra cost per person.","pair",[["Pricing","kutip-harga","kutip-harga-m","kutip.ai"]]]
     ] }
 },
 {
