@@ -26,6 +26,10 @@
         <span class="chip"><i class="ph-duotone ph-${p.ks.flows[0][3] === "phone" ? "device-mobile" : "browsers"}"></i>${p.chip}</span>
         <h1 class="cs-title grad-text">${p.name}</h1>
         <p class="cs-sub">${p.sub}</p>
+        <div class="cs-stats" data-stats="${p.slug}" hidden>
+          <span class="cs-views"><i class="ph-duotone ph-eye"></i><span data-views="${p.slug}">0</span> <span data-views-label="${p.slug}">views</span></span>
+          <button type="button" class="like-btn like-lg" data-like="${p.slug}" aria-pressed="false" aria-label="Like this project"><i class="ph-duotone ph-heart"></i><span data-likes="${p.slug}">0</span><span class="like-word">Like</span></button>
+        </div>
       </div>
       <div class="glass cs-meta reveal">${p.meta.map(([k, v]) => `<div><span class="overline">${k}</span><span>${v}</span></div>`).join("")}</div>
       <div class="cs-cover reveal"><img src="assets/covers/${p.cover || p.slug + '.jpg'}" alt="${p.name} cover" /></div>
@@ -137,7 +141,7 @@
   out.push(`<section class="cs-section">${head("device-mobile", "Key screens", ks.title, ks.sub)}
     <div class="flows">${ks.flows.map(([role, title, desc, kind, screens], i) => {
       const body = kind === "pair"
-        ? screens.map(([l, d, m]) => `<figure class="pair-desk">${scrollBrowser(d, ks.url || p.name, `${l}, desktop`)}<figcaption>${m ? "Desktop" : l}</figcaption></figure>${m ? `
+        ? screens.map(([l, d, m, u]) => `<figure class="pair-desk">${scrollBrowser(d, u || ks.url || p.name, `${l}, desktop`)}<figcaption>${m ? "Desktop" : l}</figcaption></figure>${m ? `
             <figure class="pair-phone">${scrollPhone(m, `${l}, mobile`)}<figcaption>Mobile</figcaption></figure>` : ""}`).join("")
         : kind === "phone"
         ? screens.map(([l, h]) => `<figure class="phone"><img src="${img(h)}" alt="${l}" loading="lazy" /><figcaption>${l}</figcaption></figure>`).join("")
@@ -170,6 +174,7 @@
   </section>`);
 
   document.getElementById("case").innerHTML = out.join("");
+  window.Stats && window.Stats.view(p.slug);
 
   // Desktop / Mobile switch for the full website
   document.querySelectorAll(".full-site").forEach((box) => {

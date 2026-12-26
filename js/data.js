@@ -3,6 +3,42 @@
    web:   [label, image, url, offsetY?, imageHeight?]  (offset for long scroll shots) */
 window.PROJECTS = [
 {
+  slug: "kutip-ai", cover: "kutip-ai-orange.jpg", tags: ["Web App"], subtitle: "AI User Research Tool", stats: null, name: "Kutip.AI", year: "2026", role: "UI/UX Designer",
+  chip: "Case study · Web app & landing page",
+  sub: "A web app that turns user interview recordings into transcripts, findings and reports — where every finding keeps the minute it came from, so the team can hear the evidence for themselves.",
+  meta: [["Project","Kutip.AI"],["Role","UI/UX Designer"],["Type","AI · User research"],["Platform","Web app & landing page"],["Year","2026"]],
+  overview: ["From interview recordings to findings with proof", "Teams that interview users often end up with notes and no evidence: in the meeting someone asks whether a user really said it, and finding the quote means listening to an hour of recording again. Kutip.AI starts from that problem. Researchers upload a recording, the AI writes a transcript with speaker names and highlights what matters, and every suggested finding waits for a person to approve, edit or reject it. Approved findings go into a report whose quotes can be played back, shared by link or downloaded. When the AI is unsure, it says so — unclear audio is marked instead of guessed, and Ask AI answers only from the team's own recordings."],
+  ia: { title: "Six areas, one research loop", sub: "Projects hold the work: upload, transcript, findings and report. The main menu gathers findings and reports across projects, and Ask AI searches every interview at once.",
+    areas: [
+      ["folders","Projects",["Project list · Continue","Create a project","Research question","Invite the team"]],
+      ["upload-simple","Upload & processing",["MP3, M4A, WAV or MP4","Up to 2 hours per file","Processing status","Failed or unusable files"]],
+      ["quotes","Transcript & findings",["Speaker names","Highlighted quotes","Approve · Edit · Reject","AI not sure"]],
+      ["file-text","Reports",["Build from approved findings","Playable quotes","Share by link","Download PDF & Word"]],
+      ["sparkle","Ask AI",["Ask across projects","Answers with quotes","Says when proof is not enough"]],
+      ["gear","Settings & help",["Anonymise participants","Email when ready","Help & FAQ"]]
+    ] },
+  process: { title: "From wireframe to hi-fi", sub: "Every flow was laid out as a wireframe first, for both the web app and the landing page, then built on a design system of colour, type, spacing and Lucide icons before the hi-fi screens and the prototype.",
+    steps: [["Wireframe","Lay out the six app flows and the landing page in grey boxes."],["Style & design system","Set colours, type, spacing and components — ink blue for actions, highlighter yellow only for what participants said."],["Hi-fi design","Apply the system to every screen and state, including errors and uncertain AI output."],["Prototype","Wire the app flows and the landing page into a clickable prototype."]],
+    images: [["Wireframe · Landing page","kutip-wire-landing"],["Hi-fi · Landing page","kutip-landing"]] },
+  vi: { font: "Geist & Newsreader", colors: [["Ink blue 600","#2747D0"],["Ink blue 900","#1A2A6B"],["Ink","#111927"],["Muted","#4D5761"],["Highlight","#FEEE95"],["Uncertain","#FEC84B"]] },
+  full: { title: "The whole landing page", sub: "Scroll inside the frame to see the full landing page — from the hero and Ask AI to the three steps, user stories, pricing and FAQ.", url: "kutip.ai", desktop: "kutip-landing" },
+  ks: { title: "Inside the app", sub: "Nine flows from signing in to sharing a report, then three more pages from the landing site. Scroll inside a landing frame to see the whole page.", shot: [1440,900], url: "app.kutip.ai",
+    flows: [
+      ["All users","Sign in","People sign in with an email code or Google. The right side shows what the product does with one real example: a quote, the minute it was said, and the finding it became.","web",[["Sign in","kutip-masuk","app.kutip.ai"],["Email code","kutip-otp","app.kutip.ai"]]],
+      ["Researcher","Projects","The project list opens on the project in progress, with how many findings are checked and the next one to review. A new project starts with the question the research should answer.","web",[["Project list","kutip-proyek","app.kutip.ai"],["Create a project","kutip-buat-proyek","app.kutip.ai"]]],
+      ["Researcher","Upload & processing","Recordings are dragged in as MP3, M4A, WAV or MP4, up to two hours each. While a file is processed, the page shows how far the transcript has got, and an email follows when it is done.","web",[["Upload recordings","kutip-upload","app.kutip.ai"],["Processing","kutip-proses","app.kutip.ai"]]],
+      ["Researcher","Transcript & findings","The transcript plays alongside the audio, with each speaker named and key quotes highlighted. Suggested findings sit on the right — and when the AI is not sure, it says so instead of guessing.","web",[["Transcript & findings","kutip-transkrip","app.kutip.ai"],["AI not sure","kutip-kurang-yakin","app.kutip.ai"]]],
+      ["Researcher","Review findings","A finding is only kept once a person approves it. Researchers can rewrite a finding, add more quotes from the transcript, or reject it — with a chance to undo.","web",[["Edit a finding","kutip-edit-temuan","app.kutip.ai"],["Finding rejected","kutip-ditolak","app.kutip.ai"]]],
+      ["Researcher","Report","Approved findings are dragged into the report, and every quote can be played back. The report is shared by link — open to anyone or only the team — or downloaded.","web",[["Build the report","kutip-susun-laporan","app.kutip.ai"],["Share the report","kutip-bagikan","app.kutip.ai"]]],
+      ["Researcher","Ask AI","One question searches every interview. Answers show how many people said it and quote them with the minute; when the recordings cannot answer, Ask AI says the proof is not enough.","web",[["Answer with proof","kutip-tanya-ai","app.kutip.ai"],["Not enough proof","kutip-bukti-kurang","app.kutip.ai"]]],
+      ["Researcher","Findings & reports","All findings from every project can be filtered by topic, project and status. Reports are listed as drafts or shared, with findings not yet in any report.","web",[["All findings","kutip-semua-temuan","app.kutip.ai"],["Reports","kutip-daftar-laporan","app.kutip.ai"]]],
+      ["All users","Settings & help","Settings cover the name, email, anonymising participants and email updates. Help answers the most common questions in place.","web",[["Settings","kutip-pengaturan","app.kutip.ai"],["Help","kutip-bantuan","app.kutip.ai"]]],
+      ["Landing page","User story","A user story follows one researcher through nine interviews — from notes without proof to a report the team can hear.","pair",[["User story","kutip-cerita",null,"kutip.ai"]]],
+      ["Landing page","Recording privacy","The privacy page answers who can listen, whether recordings train the AI, how participants are anonymised and how files are deleted.","pair",[["Recording privacy","kutip-privasi",null,"kutip.ai"]]],
+      ["Landing page","Pricing","Plans are priced by recording hours, with the whole team invited at no extra cost per person.","pair",[["Pricing","kutip-harga",null,"kutip.ai"]]]
+    ] }
+},
+{
   slug: "lumive", cover: "lumive-orange.png", tags: ["Web App"], subtitle: "Supplement E-commerce Website", stats: null, name: "Lumive", year: "2026", role: "UI/UX Designer",
   chip: "Case study · E-commerce website",
   sub: "An online store for Lumive, a supplement brand inspired by nature — every capsule shows what is inside, how much of each ingredient it holds and when to take it, from the first visit to the finished order.",
@@ -127,9 +163,9 @@ window.PROJECTS = [
     steps: [["Sitemap","Map every page and how users move between them."],["Lo-fi wireframe","Lay out each page in grey boxes before any visual style."],["Design system","Build colour, type and components so every page stays consistent."],["Hi-fi design","Apply the system to every page, state and overlay."],["Prototype","Wire the hi-fi screens into clickable flows."],["Usability test","Invite people to try the prototype, finish short tasks and rate it."]],
     images: [["Lo-fi wireframe","32b1e8e1b126"],["Hi-fi design","e9c16fc66e4a"]] },
   vi: { font: "Manrope", colors: [["Primary 700","#2C5282"],["Primary","#2B6CB0"],["Primary 500","#3182CE"],["Foreground","#171923"],["Muted","#EDF2F7"],["Accent","#EBF8FF"]] },
-  ks: { title: "Inside the app", sub: "Nine flows that carry the product — how people find a property, judge it, and list their own.", shot: [637,453],
+  full: { title: "The whole home page", sub: "Scroll inside the frame to see the full home page — the buy-or-rent hero with AI search, how it works, featured listings, client stories, FAQ and the consultation form.", url: "geoproperty.id", desktop: "geoproperty-landing" },
+  ks: { title: "Inside the app", sub: "Eight flows that carry the product — how people find a property, judge it, and list their own.", shot: [637,453],
     flows: [
-      ["Visitor","Home","The first screen asks one question — buy or rent — and puts filters and AI search right in the hero, followed by featured listings, how it works, client stories and FAQ.", "web3", [["Top · hero, about & how it works","e9c16fc66e4a","geoproperty.id",0,1022,"993eedb92114"],["Middle · listings for sale & rent, client stories","e9c16fc66e4a","geoproperty.id",-680,1022,"993eedb92114"],["Bottom · FAQ, consultation & footer","e9c16fc66e4a","geoproperty.id",-1360,1022,"993eedb92114"]]],
       ["Visitor","Sign in & OTP","Users sign in with their email and confirm it with a one-time code, or continue with Google.","web",[["Sign in","9ea3b3b18e02","geoproperty.id"],["OTP verification","40d29071844b","geoproperty.id"]]],
       ["Buyer · Renter","Search with AI","Instead of filling every filter, users describe what they need in plain words — location, budget, style — and get listings that match.","web",[["Describe your needs","48278ab0b44f","geoproperty.id"],["AI results","41a8a3495d92","geoproperty.id"]]],
       ["Buyer · Renter","Map search","Results switch between card, list and map. On the map every plot is coloured by property type, with a legend that explains the colours and price labels.","web",[["Results on the map","fd068dd9854b","geoproperty.id"],["Map legend","72599cc539bd","geoproperty.id"]]],

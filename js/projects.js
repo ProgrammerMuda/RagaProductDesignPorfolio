@@ -6,13 +6,13 @@
   let active = "All";
 
   function card(p) {
-    const stats = p.stats ? `<span class="stats"><span><i class="ph-duotone ph-eye"></i>${p.stats[0]}</span><span><i class="ph-duotone ph-thumbs-up"></i>${p.stats[1]}</span></span>` : "";
-    return `<a class="proj-card reveal" href="project.html?p=${p.slug}">
+    const stats = `<span class="stats" data-stats="${p.slug}" hidden><span><i class="ph-duotone ph-eye"></i><span data-views="${p.slug}">0</span><span class="sr-only"> views</span></span><button type="button" class="like-btn" data-like="${p.slug}" aria-pressed="false" aria-label="Like this project"><i class="ph-duotone ph-heart"></i><span data-likes="${p.slug}">0</span></button></span>`;
+    return `<article class="proj-card reveal"><a class="card-link" href="project.html?p=${p.slug}" aria-label="${p.name}, ${p.subtitle}"></a>
       <div class="cover"><img src="assets/covers/${p.cover || p.slug + '.jpg'}" alt="" loading="lazy" /></div>
       <div class="body">
         <div class="meta"><span class="tags-row">${platformBadges(p.tags, "tag")}</span>${stats}</div>
         <div class="title-row"><h3>${p.name}<span>${p.subtitle}</span></h3><span class="arrow"><i class="ph-duotone ph-arrow-up-right"></i></span></div>
-      </div></a>`;
+      </div></article>`;
   }
   const behance = `<a class="proj-card behance-card reveal" href="${window.LINKS.behance}" target="_blank" rel="noopener">
       <i class="ph-duotone ph-behance-logo be"></i>
@@ -30,7 +30,9 @@
     document.getElementById("count").textContent = shown.length;
     grid.innerHTML = shown.map(card).join("") + behance;
     window.initReveal();
+    window.Stats && window.Stats.paint();
   }
   fEl.addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; active = b.dataset.f; render(); });
   render();
+  window.Stats && window.Stats.load();
 })();

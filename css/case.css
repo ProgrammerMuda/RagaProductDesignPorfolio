@@ -193,3 +193,12 @@ figcaption { font-size: 14px; line-height: 20px; color: var(--muted-foreground);
 .persona { padding: 16px; gap: 14px; }
 .persona img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
 @media (max-width: 900px) { .personas { grid-template-columns: 1fr; } }
+
+/* Case study views and like */
+.cs-stats { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted-foreground); }
+.cs-views { display: inline-flex; align-items: center; gap: 6px; }
+.cs-views i { font-size: 18px; }
+.like-btn.like-lg { margin: 0; height: 40px; padding: 0 16px; gap: 6px; border: 1px solid var(--border-glass); background: rgba(255,255,255,.04); }
+.like-btn.like-lg i { font-size: 18px; }
+.like-btn.like-lg[aria-pressed="true"] { border-color: rgba(255,107,43,.45); background: rgba(255,107,43,.1); }
+@media (pointer: coarse) { .like-btn.like-lg { height: 44px; } }
