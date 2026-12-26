@@ -4,6 +4,7 @@
 window.PROJECTS = [
 {
   slug: "kutip-ai", cover: "kutip-ai-orange.jpg", tags: ["Web App"], subtitle: "AI User Research Tool", stats: null, name: "Kutip.AI", year: "2026", role: "UI/UX Designer",
+  card: { title: "From interview recordings to findings with proof", desc: "An AI research tool that transcribes user interviews and keeps every finding linked to the minute it was said." },
   chip: "Case study · Web app & landing page",
   sub: "A web app that turns user interview recordings into transcripts, findings and reports — where every finding keeps the minute it came from, so the team can hear the evidence for themselves.",
   meta: [["Project","Kutip.AI"],["Role","UI/UX Designer"],["Type","AI · User research"],["Platform","Web app & landing page"],["Year","2026"]],
@@ -40,6 +41,7 @@ window.PROJECTS = [
 },
 {
   slug: "lumive", cover: "lumive-orange.png", tags: ["Web App"], subtitle: "Supplement E-commerce Website", stats: null, name: "Lumive", year: "2026", role: "UI/UX Designer",
+  card: { title: "A supplement store that shows what is inside", desc: "E-commerce for a nature-inspired supplement brand — ingredients, dosage and checkout on desktop and mobile." },
   chip: "Case study · E-commerce website",
   sub: "An online store for Lumive, a supplement brand inspired by nature — every capsule shows what is inside, how much of each ingredient it holds and when to take it, from the first visit to the finished order.",
   meta: [["Project","Lumive Website"],["Role","UI/UX Designer"],["Type","Supplement e-commerce"],["Platform","Website · Desktop & mobile"],["Year","2026"]],
@@ -148,23 +150,24 @@ window.PROJECTS = [
   card: { title: "AI-powered property marketing on the map", desc: "Blending GIS, panoramic views and AI search so buyers can explore listings spatially." },
   chip: "Case study · Website",
   sub: "A property website for buying or renting — search with filters or with AI, read every listing on the map, and walk through homes in 360°.",
-  meta: [["Project","GeoProperty Website"],["Role","UI/UX Designer"],["Type","Final project"],["Platform","Website"],["Year","2026"]],
+  meta: [["Project","GeoProperty Website"],["Role","UI/UX Designer"],["Type","Final project"],["Platform","Website & admin panel"],["Year","2026"]],
   overview: ["Searching for a home, made easier to understand", "Looking for a property means weighing many things — where you spend your days, how much space you need, and your plans ahead. GeoProperty is a platform to buy or rent property that starts from those needs: tell it what you are looking for in plain words with AI search, or narrow down with filters, then compare every option on the map."],
-  ia: { title: "Six areas, one clear map", sub: "The sitemap was set before any screen was drawn — six areas that cover finding, judging and listing a property.",
+  ia: { title: "Seven areas, one clear map", sub: "The sitemap was set before any screen was drawn — six areas that cover finding, judging and listing a property, plus an admin panel where the team reviews every listing before it goes live.",
     areas: [
       ["house","Home",["Manual search","Search with AI","Property gallery","How it works","For sale · For rent","Client stories","FAQ"]],
       ["magnifying-glass","Search results",["Card view","List view","Map view","Map legend"]],
       ["buildings","Property detail",["Photo gallery","Video tour","360° tour","Nearby places","Mortgage simulation","Rent calculator","Contact seller"]],
       ["plus-circle","List a property",["1 · Address & area","2 · General info","3 · Detail info","4 · Images & panorama","5 · Contact","Review & publish"]],
       ["chart-bar","My listings",["Listings by status","Drafts","View listing","Listing analytics","Edit · Republish","Mark sold · Deactivate","Share · Delete"]],
-      ["user","Account & about",["Sign in · Email & OTP","Sign in with Google","Sign up","My profile","About GeoProperty"]]
+      ["user","Account & about",["Sign in · Email & OTP","Sign in with Google","Sign up","My profile","About GeoProperty"]],
+      ["shield-check","Admin panel",["Sign in · 2-step OTP","Dashboard","Listing moderation","Manage listings · Reports","Manage users · Roles","Settings · Moderation rules"]]
     ] },
   process: { title: "From sitemap to usability test", sub: "Each step lives as its own page in the Figma file, so the work can be traced from structure to a tested prototype.",
     steps: [["Sitemap","Map every page and how users move between them."],["Lo-fi wireframe","Lay out each page in grey boxes before any visual style."],["Design system","Build colour, type and components so every page stays consistent."],["Hi-fi design","Apply the system to every page, state and overlay."],["Prototype","Wire the hi-fi screens into clickable flows."],["Usability test","Invite people to try the prototype, finish short tasks and rate it."]],
     images: [["Lo-fi wireframe","32b1e8e1b126"],["Hi-fi design","e9c16fc66e4a"]] },
   vi: { font: "Manrope", colors: [["Primary 700","#2C5282"],["Primary","#2B6CB0"],["Primary 500","#3182CE"],["Foreground","#171923"],["Muted","#EDF2F7"],["Accent","#EBF8FF"]] },
   full: { title: "The whole home page", sub: "Scroll inside the frame to see the full home page — the buy-or-rent hero with AI search, how it works, featured listings, client stories, FAQ and the consultation form.", url: "geoproperty.id", desktop: "geoproperty-landing" },
-  ks: { title: "Inside the app", sub: "Eight flows that carry the product — how people find a property, judge it, and list their own.", shot: [637,453],
+  ks: { title: "Inside the app", sub: "Eight flows that carry the product — how people find a property, judge it, and list their own — then seven from the admin panel, where moderators review listings, handle reports and manage access. Scroll inside an admin frame to see the whole page.", shot: [637,453],
     flows: [
       ["Visitor","Sign in & OTP","Users sign in with their email and confirm it with a one-time code, or continue with Google.","web",[["Sign in","9ea3b3b18e02","geoproperty.id"],["OTP verification","40d29071844b","geoproperty.id"]]],
       ["Buyer · Renter","Search with AI","Instead of filling every filter, users describe what they need in plain words — location, budget, style — and get listings that match.","web",[["Describe your needs","48278ab0b44f","geoproperty.id"],["AI results","41a8a3495d92","geoproperty.id"]]],
@@ -173,7 +176,14 @@ window.PROJECTS = [
       ["Buyer · Renter","360° tour & video","Buyers walk through each room in a 360° panorama, with hotspots to move between spaces, or watch a video tour before booking a visit.","web",[["360° tour","49f1a4d9ca2c","geoproperty.id"],["Video tour","2bdad6d997f2","geoproperty.id"]]],
       ["Buyer · Renter","Mortgage & rent calculator","A mortgage simulation estimates the monthly payment from down payment and tenor; rentals get a calculator for the total rent cost.","web",[["Mortgage simulation","8c2c7e788deb","geoproperty.id"],["Rent calculator","ae42e21f6804","geoproperty.id"]]],
       ["Seller","List a property","Sellers list a property in five guided steps — address on the map, general info, details, images & panorama, contact — then review before publishing.","web",[["Step 1 · Address & area","f82482fb18c3","geoproperty.id"],["Review & publish","dc4322dbdb06","geoproperty.id"]]],
-      ["Seller","My listings & analytics","Sellers manage every listing by status and read its analytics: visits over time, traffic sources, contact clicks and the content buyers open most.","web",[["My listings","2d50d5da8f85","geoproperty.id"],["Listing analytics","ecdf1c11c13e","geoproperty.id"]]]
+      ["Seller","My listings & analytics","Sellers manage every listing by status and read its analytics: visits over time, traffic sources, contact clicks and the content buyers open most.","web",[["My listings","2d50d5da8f85","geoproperty.id"],["Listing analytics","ecdf1c11c13e","geoproperty.id"]]],
+      ["Admin","Admin sign in","Only work accounts registered by the GeoProperty team can sign in, and two-step verification with a 6-digit email code is required for every admin. Each sign-in is logged.","pair",[["Sign in","geoadmin-login",null,"admin.geoproperty.id"],["OTP verification","geoadmin-otp",null,"admin.geoproperty.id"]]],
+      ["Admin","Dashboard","The day opens with what needs attention — listings waiting for review and how many are past 24 hours — next to active listings, new users, new reports, incoming vs reviewed listings and top AI searches, for any period.","pair",[["Dashboard","geoadmin-dasbor",null,"admin.geoproperty.id"],["Choose a period","geoadmin-dasbor-periode",null,"admin.geoproperty.id"]]],
+      ["Moderator","Moderation queue","Every new, edited or resubmitted listing is checked before it goes live, oldest first against a 24-hour target. A review page shows photos, the 360° tour, a moderation checklist and the owner, with a warning when the target is missed.","pair",[["Moderation queue","geoadmin-antrean",null,"admin.geoproperty.id"],["Review a listing","geoadmin-tinjau",null,"admin.geoproperty.id"]]],
+      ["Moderator","Moderation decisions","Instead of only approving or rejecting, moderators can ask the owner for fixes with a reason and a note. Every decision is kept in a history that can be filtered by decision, moderator and period.","pair",[["Ask for fixes","geoadmin-minta-perbaikan",null,"admin.geoproperty.id"],["Decision history","geoadmin-riwayat",null,"admin.geoproperty.id"]]],
+      ["Admin","Manage listings & reports","All listings by status — active, waiting, needs fixes, rejected, inactive, expired — with search, filters and CSV export. A listing's page shows its 30-day performance and user reports, which the admin checks one by one before taking action.","pair",[["All listings","geoadmin-iklan",null,"admin.geoproperty.id"],["Listing detail","geoadmin-detail-iklan",null,"admin.geoproperty.id"],["Handle a report","geoadmin-laporan",null,"admin.geoproperty.id"]]],
+      ["Super Admin","Manage users","Search every account, invite admins and moderators by work email, and change a person's role or deactivate an account — each change confirmed first.","pair",[["All users","geoadmin-pengguna",null,"admin.geoproperty.id"],["Invite an admin","geoadmin-undangan",null,"admin.geoproperty.id"],["Change role","geoadmin-ubah-peran",null,"admin.geoproperty.id"]]],
+      ["Admin","Settings & moderation rules","Admins manage their profile, password with OTP confirmation and signed-in devices. Moderation rules set the review target, automatic reminders for listings that need fixes, and the WhatsApp message templates sent to owners.","pair",[["Security","geoadmin-keamanan",null,"admin.geoproperty.id"],["Moderation rules","geoadmin-aturan",null,"admin.geoproperty.id"]]]
     ] }
 },
 {

@@ -31,7 +31,7 @@
       </div>`).join("");
 
   // Selected work
-  const featured = ["proapps", "spotlight", "geoproperty", "dli"];
+  const featured = ["kutip-ai", "lumive", "proapps", "geoproperty"];
   const P = Object.fromEntries(window.PROJECTS.map((p) => [p.slug, p]));
   document.getElementById("work-grid").innerHTML = featured.map((slug, i) => {
     const p = P[slug], c = p.card;
