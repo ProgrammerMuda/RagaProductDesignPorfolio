@@ -5,7 +5,7 @@ window.PROJECTS = [
 {
   slug: "kutip-ai", cover: "kutip-ai-orange.jpg", tags: ["Web App"], subtitle: "AI User Research Tool", stats: null, name: "Kutip.AI", year: "2026", role: "UI/UX Designer",
   card: { title: "From interview recordings to findings with proof", desc: "An AI research tool that transcribes user interviews and keeps every finding linked to the minute it was said." },
-  chip: "Case study · Web app & landing page",
+  chip: "Web app & landing page",
   sub: "A web app that turns user interview recordings into transcripts, findings and reports — where every finding keeps the minute it came from, so the team can hear the evidence for themselves.",
   meta: [["Project","Kutip.AI"],["Role","UI/UX Designer"],["Type","AI · User research"],["Platform","Web app & landing page"],["Year","2026"]],
   overview: ["From interview recordings to findings with proof", "Teams that interview users often end up with notes and no evidence: in the meeting someone asks whether a user really said it, and finding the quote means listening to an hour of recording again. Kutip.AI starts from that problem. Researchers upload a recording, the AI writes a transcript with speaker names and highlights what matters, and every suggested finding waits for a person to approve, edit or reject it. Approved findings go into a report whose quotes can be played back, shared by link or downloaded. When the AI is unsure, it says so — unclear audio is marked instead of guessed, and Ask AI answers only from the team's own recordings."],
@@ -42,7 +42,7 @@ window.PROJECTS = [
 {
   slug: "lumive", cover: "lumive-orange.png", tags: ["Web App"], subtitle: "Supplement E-commerce Website", stats: null, name: "Lumive", year: "2026", role: "UI/UX Designer",
   card: { title: "A supplement store that shows what is inside", desc: "E-commerce for a nature-inspired supplement brand — ingredients, dosage and checkout on desktop and mobile." },
-  chip: "Case study · E-commerce website",
+  chip: "E-commerce website",
   sub: "An online store for Lumive, a supplement brand inspired by nature — every capsule shows what is inside, how much of each ingredient it holds and when to take it, from the first visit to the finished order.",
   meta: [["Project","Lumive Website"],["Role","UI/UX Designer"],["Type","Supplement e-commerce"],["Platform","Website · Desktop & mobile"],["Year","2026"]],
   overview: ["Supplements you can read before you buy", "Lumive sells daily supplements in clear jars of 15 capsules — enough for 15 days. The website is built around one idea: people should see what they take. The landing page shows the capsules through the glass, lists the dose of every ingredient down to the microgram, and sorts ten blends by the time of day they are taken: morning, midday or night. From there, the flow stays short — sign in with Google or an email code, add a blend to the cart, choose delivery and pay with QRIS or a virtual account."],
