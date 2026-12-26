@@ -13,9 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css" />
   <link rel="stylesheet" href="css/base.css?v=footer-fit-3" />
-  <link rel="stylesheet" href="css/home.css?v=hero-button-5" />
+  <link rel="stylesheet" href="css/home.css?v=portrait-1" />
   <link rel="stylesheet" href="css/cards.css?v=platforms-1" />
-  <link rel="stylesheet" href="css/responsive.css?v=proapps-orange-5" />
+  <link rel="stylesheet" href="css/responsive.css?v=portrait-1" />
 </head>
 <body data-page="home">
   <header id="nav"></header>
@@ -35,7 +35,10 @@
           </div>
         </div>
         <div class="card-photo reveal">
-          <img src="assets/img/raga-photo.png" alt="Raga Murtadha Muthahari" />
+          <picture>
+            <source media="(min-width: 420px) and (max-width: 1024px)" srcset="assets/img/raga-orange-wide.webp" />
+            <img src="assets/img/raga-orange.webp" alt="Raga Murtadha Muthahari" width="1024" height="1536" fetchpriority="high" />
+          </picture>
           <div class="name-tag">
             <div><strong>Raga Murtadha Muthahari</strong><span class="t-body-sm muted">Product Designer</span></div>
             <span class="loc-pill"><span class="flag-sm"></span>Indonesia</span>
